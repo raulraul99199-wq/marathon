@@ -1,0 +1,27 @@
+{
+  "name": "Marathon चैनल",
+  "short_name": "Marathon",
+  "description": "अपने फ़ोन से सिग्नल अपने चैनल और Marathon क्लाइंट्स तक भेजें",
+  "lang": "hi",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070A1C",
+  "theme_color": "#070A1C",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

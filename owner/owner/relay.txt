@@ -1,0 +1,3 @@
+# Marathon's bridge address (Cloudflare) on the next line — copy it from Cloudflare after Deploy, like:
+# https://marathon-bridge.YOUR-NAME.workers.dev
+https://marathon-bridge.raulraul99199.workers.dev
