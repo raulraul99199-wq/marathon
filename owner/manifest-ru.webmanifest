@@ -1,0 +1,27 @@
+{
+  "name": "Marathon Канал",
+  "short_name": "Marathon",
+  "description": "Публикуйте сигналы в своём канале и для клиентов Marathon прямо с телефона",
+  "lang": "ru",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E3B30",
+  "theme_color": "#0E3B30",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
