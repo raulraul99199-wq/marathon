@@ -91,7 +91,15 @@ button { font: inherit; }
 .lic b { font-weight: 600; color: #EAF2EC; }
 .lic.soon b { color: var(--gold-hi); }
 .lic.dead { color: #F6C2BC; }
-.lic.dead b { color: #FFD9D4; }
+ .lic.dead b { color: #FFD9D4; }
+
+/* [Marathon Gold Chart UI] Compact chart in the existing header; no server/Worker changes. */
+.mrt-home-chart{margin:14px 0 12px;padding:9px;border:1px solid rgba(232,190,92,.38);border-radius:14px;background:rgba(5,10,27,.34);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.mrt-home-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 7px;color:#f1d58e;font-size:13px;font-weight:700}
+.mrt-home-chart-head small{color:#b8c2d5;font-size:11px;font-weight:500}
+.mrt-home-chart-frame{height:220px;overflow:hidden;border-radius:9px;background:#080d1d}
+.mrt-home-chart-frame iframe{display:block;width:100%;height:100%;border:0}
+@media(min-width:420px){.mrt-home-chart-frame{height:245px}}
 
 main { max-width: 460px; margin: 0 auto; padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
 h2 { font-family: var(--kufi); font-weight: 500; font-size: 18px; margin: 24px 0 8px; }
@@ -99,7 +107,9 @@ h2 { font-family: var(--kufi); font-weight: 500; font-size: 18px; margin: 24px 0
 
 /* quick commands */
 .qlang { appearance: none; display: block; background: none; border: 0; padding: 0; margin: -6px 0 10px; color: var(--muted); font-size: 13.5px; text-align: start; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.quick { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; align-items: stretch; }
+.quick > .qc { width:100%; min-width:0; min-height:44px; padding:7px 8px; font-size:clamp(12px,3.4vw,15.5px); text-align:center; white-space:normal; }
+.quick > .qrow, .quick > .qsl { grid-column:1 / -1; width:100%; }
 .qsl { display: flex; flex-direction: column; gap: 6px; flex: 0 1 190px; min-width: 150px; }   /* [1208e] Move SL to <number> */
 .qsl input { direction: ltr; text-align: left; }
 .qrow { display: flex; align-items: flex-end; gap: 8px; max-width: 100%; }   /* [1208h] Move SL box + round reset arrow stay on one row */
@@ -495,6 +505,14 @@ body.intro-out #intro { opacity: 0; visibility: hidden; }
         <button class="gear" id="b-more" type="button" hidden data-i18n="details">Details</button>
       </div>
     </div>
+    <section class="mrt-home-chart" aria-label="Gold chart">
+      <div class="mrt-home-chart-head"><span>GOLD · XAUUSD</span><small>TradingView · FOREX.com feed</small></div>
+      <div class="mrt-home-chart-frame">
+        <iframe title="Live gold XAUUSD chart" loading="lazy"
+          src="https://s.tradingview.com/widgetembed/?symbol=FOREXCOM%3AXAUUSD&interval=5&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=080d1d&studies=%5B%5D&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=0&hideideas=1&hidevolume=1&locale=en"
+          allowtransparency="true" scrolling="no" allowfullscreen></iframe>
+      </div>
+    </section>
     <p class="chan" id="h-chan" data-i18n="yourChannel">Your channel</p>
     <p class="lic" id="h-lic" role="status" aria-live="polite"></p>
   </div>
@@ -559,6 +577,7 @@ body.intro-out #intro { opacity: 0; visibility: hidden; }
     <div class="quick" id="quick" role="group" aria-labelledby="q-h"></div>
 
     <!-- [1208d] numbers first: the signal form sits on the page; the text box is one tap away -->
+
     <div id="mode-num">
       <h2 data-i18n="b.title"></h2>
       <div class="dir" role="group" data-i18n-al="b.dir">
@@ -1956,5 +1975,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   go();
 })();
 </script>
+
+
 </body>
 </html>
